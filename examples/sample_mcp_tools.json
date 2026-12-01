@@ -1,0 +1,53 @@
+{
+  "tools": [
+    {
+      "name": "search_issues",
+      "description": "Search GitHub repository issues by keyword and open/closed state.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "Repository in owner/name format, e.g. pydantic/pydantic."
+          },
+          "query": {
+            "type": "string",
+            "description": "Search keywords to match against issue titles and bodies."
+          },
+          "state": {
+            "type": "string",
+            "description": "Filter by issue state.",
+            "enum": ["open", "closed", "all"],
+            "default": "open"
+          }
+        },
+        "required": ["repo", "query"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_issue_comment",
+      "description": "Delete comment",
+      "inputSchema": {
+        "type": "object",
+        "$defs": {
+          "CommentRef": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "integer", "minimum": 1}
+            },
+            "required": ["id"]
+          }
+        },
+        "properties": {
+          "comment": {"$ref": "#/$defs/CommentRef"},
+          "tags": {"type": "array"}
+        }
+      }
+    }
+  ]
+}
