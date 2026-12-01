@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shlex
 import subprocess
 import time
@@ -23,7 +24,7 @@ def probe_stdio_server(
     smoke_invalid: bool = False,
 ) -> tuple[list[ToolSpec], ProbeMetadata]:
     """Spawn a stdio MCP server, run handshake + tools/list, and optionally smoke-test."""
-    raw_args = shlex.split(command, posix=False)
+    raw_args = shlex.split(command, posix=(os.name != "nt"))
     args = [
         a[1:-1] if len(a) >= 2 and a[0] == a[-1] and a[0] in ('"', "'") else a
         for a in raw_args
